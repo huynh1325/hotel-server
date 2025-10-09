@@ -17,7 +17,7 @@ export class UsersService {
   }
 
   async create(createUserDto: CreateUserDto) {
-    const { name, password } = createUserDto;
+    const { name, role } = createUserDto;
     const isExist = await this.isUsernameExist(name);    
     if (isExist) {
       throw new BadRequestException(`Username ${name} đã tồn tại. Vui lòng nhập username khác`);
@@ -25,7 +25,8 @@ export class UsersService {
     const hashPassword = await hashPasswordHelper(createUserDto.password)
     const user = await this.userModel.create({
       name,
-      password: hashPassword
+      password: hashPassword,
+      role
     })
     return {
       _id: user._id

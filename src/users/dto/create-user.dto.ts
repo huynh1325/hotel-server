@@ -1,4 +1,4 @@
-import { IsNotEmpty } from "class-validator";
+import { IsNotEmpty, IsString } from "class-validator";
 
 export class CreateUserDto {
     @IsNotEmpty({ message: "name không được để trống"})
@@ -6,4 +6,7 @@ export class CreateUserDto {
 
     @IsNotEmpty({ message: "password không được để trống"})
     password: string;
+
+    @IsString()
+    role: string;
 }
