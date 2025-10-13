@@ -1,20 +1,24 @@
-# Sử dụng Node.js LTS
-FROM node:20
-
-# Thư mục làm việc bên trong container
+# --- Giai đoạn build ---
+FROM node:20-alpine AS builder
 WORKDIR /app
-
-# Copy file package.json và package-lock.json
 COPY package*.json ./
-
-# Cài dependencies
 RUN npm install
-
-# Copy toàn bộ source code
 COPY . .
-
-# Build NestJS
 RUN npm run build
 
-# Chạy app
-CMD ["npm", "run", "start:dev"]
+# --- Giai đoạn chạy ---
+FROM node:20-alpine
+WORKDIR /app
+
+# Chỉ copy phần cần thiết để chạy
+COPY --from=builder /app/dist ./dist
+COPY package*.json ./
+
+# Cài dependencies cần cho production
+RUN npm install --omit=dev
+
+# ⚠️ Render cần EXPOSE để detect port
+EXPOSE 8080
+
+# ⚙️ Lệnh chạy NestJS build sẵn
+CMD ["node", "dist/main.js"]

@@ -16,9 +16,6 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
     if (!user) {
       throw new UnauthorizedException("name/password ko hợp lệ");
     }
-    if (user.isActive === false) {
-      throw new BadRequestException("Tài khoản chưa đc kích hoạt");
-    }
     return user;
   }
 }
