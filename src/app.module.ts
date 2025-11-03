@@ -6,12 +6,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { RoomsModule } from './rooms/rooms.module';
 import { BookingModule } from './booking/booking.module';
-import { InvoicesModule } from './invoices/invoices.module';
 import { RoomtypeModule } from './roomtype/roomtype.module';
-import { MenuModule } from './menu/menu.module';
-import { OrderModule } from './order/order.module';
-import { OrderdetailModule } from './orderdetail/orderdetail.module';
-import { FileModule } from './file/file.module';
 import { AuthModule } from './auth/auth.module';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtAuthGuard } from './auth/passport/jwt-auth.guard';
@@ -29,12 +24,7 @@ import { JwtAuthGuard } from './auth/passport/jwt-auth.guard';
     }),
     RoomsModule,
     BookingModule,
-    InvoicesModule,
     RoomtypeModule,
-    MenuModule,
-    OrderModule,
-    OrderdetailModule,
-    FileModule,
     AuthModule
   ],
   controllers: [AppController],

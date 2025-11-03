@@ -22,7 +22,7 @@ services:
     - ./backend:/app
     - /app/node_modules 
     environment:
-      MONGO_URI: mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongodb:27017/${MONGO_DB}?authSource=admin
+      MONGODB_URI: mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongodb:27017/${MONGO_DB}?authSource=admin
     depends_on:
       - mongodb
     ports:
