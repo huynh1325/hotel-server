@@ -33,6 +33,17 @@ export class UsersService {
     }
   }
 
+  findUserByToken = async (refreshToken: string) => {
+    return await this.userModel.findOne({ refreshToken });
+  };
+
+  updateUserToken = async (refreshToken: string, _id: string) => {
+    return  await this.userModel.updateOne(
+      { _id },
+      { $set: { refreshToken } }
+    );
+  }
+
   findAll() {
     return `This action returns all users`;
   }

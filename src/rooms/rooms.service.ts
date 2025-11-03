@@ -14,7 +14,11 @@ export class RoomsService {
   }
 
   findAll() {
-    return this.roomModel.find().populate('roomType').exec();
+    return this.roomModel
+      .find()
+      .populate('roomType')
+      .sort({ floor: 1, roomNumber: 1 })
+      .exec();
   }
 
   findOne(id: number) {
